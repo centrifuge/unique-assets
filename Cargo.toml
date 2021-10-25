@@ -5,7 +5,7 @@ authors = ["Centrifuge <admin@centrifuge.io>"]
 edition = "2018"
 
 [dependencies]
-frame-support = { branch = "master", git = "https://github.com/centrifuge/substrate.git", default-features = false }
+frame-support = { git = "https://github.com/paritytech/substrate", default-features = false , branch = "polkadot-v0.9.12" }
 
 [features]
 default = [ "std" ]
