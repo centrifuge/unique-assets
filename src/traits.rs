@@ -16,9 +16,7 @@ pub trait Unique<AssetId, AccountId> {
     /// This method **must** return an error in the following cases:
     /// - The asset with the specified ID does not exist.
     /// - The destination account has already reached the user asset limit.
-    fn transfer(caller: AccountId,
-                dest_account: AccountId,
-                asset_id: AssetId) -> DispatchResult;
+    fn transfer(caller: AccountId, dest_account: AccountId, asset_id: AssetId) -> DispatchResult;
 }
 
 /// A Mintable type is capable of being instantiated.
@@ -28,10 +26,11 @@ pub trait Mintable<AssetId, AssetInfo, AccountId> {
     /// - The asset, as identified by the asset info, already exists.
     /// - The specified owner account has already reached the user asset limit.
     /// - The total asset limit has already been reached.
-    fn mint(caller: AccountId,
-            owner: AccountId,
-            asset_id: AssetId,
-            asset_info: AssetInfo,
+    fn mint(
+        caller: AccountId,
+        owner: AccountId,
+        asset_id: AssetId,
+        asset_info: AssetInfo,
     ) -> Result<(), DispatchError>;
 }
 
